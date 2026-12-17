@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jordan Ollivier · Tefatu</title>
+<meta name="description" content="Jordan Ollivier, Tefatu : vos papiers préparés, vous gardez la main.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e6d8c0">
+<link rel="preload" href="familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Familjen Grotesk";src:url("familjen-grotesk-latin.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{--fond:#e6d8c0;--papier:#fbf7ef;--encre:#141210;--doux:#4a4036;--discret:#8a7a66;--accent:#9c3117;--accent-profond:#6b2412;--sur-accent:#f6efe2;--trait:#cabeac}
+*{box-sizing:border-box;margin:0}
+body{font:17px/1.5 "Familjen Grotesk",system-ui,sans-serif;background:var(--fond);color:var(--encre);min-height:100svh;display:grid;place-items:center;padding:24px 18px calc(24px + env(safe-area-inset-bottom))}
+.carte{width:100%;max-width:400px;background:var(--papier);border:1px solid var(--trait);border-radius:6px;padding:28px 24px 24px;box-shadow:0 1px 0 var(--trait),0 18px 40px -24px rgba(20,18,16,.45);transform:rotate(-.6deg);animation:pose .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pose{from{transform:translateY(14px) rotate(-2.5deg)}}
+@media (prefers-reduced-motion:reduce){.carte{animation:none}}
+.logo{height:22px;display:block;margin-bottom:26px}
+.qui{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.qui img{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:2px solid var(--fond)}
+.qui>div{flex:1;min-width:0}
+h1{font-size:26px;line-height:1.15;white-space:nowrap;letter-spacing:-.01em}
+.role{color:var(--doux);font-size:15px;margin-top:4px}
+.phrase{color:var(--doux);border-top:1px dashed var(--trait);padding-top:16px;margin-bottom:22px}
+.actions{display:grid;gap:10px}
+a.b{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:4px;text-decoration:none;font-weight:600;font-size:17px;border:1.5px solid var(--encre);color:var(--encre);background:transparent;-webkit-tap-highlight-color:transparent;transition:transform .12s ease}
+a.b:active{transform:scale(.98)}
+a.b.principal{background:var(--accent);border-color:var(--accent);color:var(--sur-accent)}
+a.b.principal:hover{background:var(--accent-profond)}
+.deux[hidden]{display:none}.deux{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+svg{width:20px;height:20px;flex:none}
+.pied{margin-top:20px;text-align:center;font-size:14px;color:var(--discret)}
+.pied a{color:inherit}
+</style>
+</head>
+<body>
+<main class="carte">
+  <img class="logo" src="tefatu.svg" alt="Tefatu">
+  <div class="qui">
+    <img src="jordan.webp" alt="" width="76" height="76">
+    <div>
+      <h1>Jordan Ollivier</h1>
+      <p class="role">Fondateur de Tefatu</p>
+    </div>
+  </div>
+  <p class="phrase">Je prépare vos devis, vos réponses aux clients et vos documents à remplir. Vous relisez, vous décidez, vous envoyez.</p>
+  <div class="actions">
+    <a class="b principal" href="jordan-ollivier.vcf" download="Jordan Ollivier.vcf">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M2 21c0-4 3.6-7 8-7s8 3 8 7M19 8v6M16 11h6"/></svg>
+      Ajouter à mes contacts
+    </a>
+    <!-- telephone --><div class="deux" hidden>
+      <a class="b" href="tel:" data-tel>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+        Appeler
+      </a>
+      <a class="b" href="https://wa.me/" data-wa>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+        WhatsApp
+      </a>
+    </div><!-- /telephone -->
+    <a class="b" href="mailto:contact@tefatu.fr?subject=On%20s%E2%80%99est%20crois%C3%A9s">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+      contact@tefatu.fr
+    </a>
+  </div>
+  <p class="pied"><a href="/">tefatu.fr</a></p>
+</main>
+</body>
+</html>
