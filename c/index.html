@@ -3,130 +3,140 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Page générée par `bun scripts/carte.ts` depuis scripts/carte.modele.html : ne pas modifier c/index.html à la main. -->
 <title>Jordan Ollivier · Tefatu</title>
-<meta name="description" content="Jordan Ollivier, Tefatu : vos papiers préparés, vous gardez la main.">
+<meta name="description" content="Jordan Ollivier, Fondateur de Tefatu.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#e6d8c0">
+<meta name="theme-color" content="#9c3117">
 <link rel="preload" href="familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Red Hat Mono";src:url("red-hat-mono-latin.woff2") format("woff2");font-weight:400 600;font-display:swap}
 @font-face{font-family:"Familjen Grotesk";src:url("familjen-grotesk-latin.woff2") format("woff2");font-weight:400 700;font-display:swap}
-:root{--fond:#e6d8c0;--papier:#fbf7ef;--encre:#141210;--doux:#4a4036;--discret:#8a7a66;--accent:#9c3117;--accent-profond:#6b2412;--sur-accent:#f6efe2;--trait:#cabeac}
+@font-face{font-family:"Red Hat Mono";src:url("red-hat-mono-latin.woff2") format("woff2");font-weight:400 600;font-display:swap}
+/* Couleurs de la marque (packages/documents/src/jetons-marque.ts du dépôt Tefatu). */
+:root{--fond:#e6d8c0;--fond-2:#dccab0;--papier:#fbf7ef;--encre:#141210;--doux:#4a4036;--discret:#8a7a66;--accent:#9c3117;--accent-profond:#6b2412;--sur-accent:#f6efe2;--accent-pale:#f8e9df;--trait:#cabeac;--mono:"Red Hat Mono",ui-monospace,monospace}
 *{box-sizing:border-box;margin:0}
-body{font:17px/1.5 "Familjen Grotesk",system-ui,sans-serif;background:var(--fond);color:var(--encre);min-height:100svh;padding:28px 18px calc(24px + env(safe-area-inset-bottom))}
-.carte{width:100%;max-width:400px;background:var(--papier);border:1px solid var(--trait);border-radius:6px;padding:28px 24px 24px;box-shadow:0 1px 0 var(--trait),0 18px 40px -24px rgba(20,18,16,.45);transform:rotate(-.6deg);animation:pose .6s cubic-bezier(.2,.8,.2,1) both}
-@keyframes pose{from{transform:translateY(14px) rotate(-2.5deg)}}
-@media (prefers-reduced-motion:reduce){.carte{animation:none}}
-.logo{height:22px;display:block;margin-bottom:26px}
-.qui{display:flex;gap:16px;align-items:center;margin-bottom:18px}
-.qui img{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:2px solid var(--fond)}
-.qui>div{flex:1;min-width:0}
-h1{font-size:26px;line-height:1.15;white-space:nowrap;letter-spacing:-.01em}
-.role{color:var(--doux);font-size:15px;margin-top:4px}
-.phrase{color:var(--doux);border-top:1px dashed var(--trait);padding-top:16px;margin-bottom:22px}
-.actions{display:grid;gap:10px}
-a.b{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:4px;text-decoration:none;font-weight:600;font-size:17px;border:1.5px solid var(--encre);color:var(--encre);background:transparent;-webkit-tap-highlight-color:transparent;transition:transform .12s ease}
-a.b:active{transform:scale(.98)}
-a.b.principal{background:var(--accent);border-color:var(--accent);color:var(--sur-accent)}
-a.b.principal:hover{background:var(--accent-profond)}
-.deux[hidden]{display:none}.deux{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html{background:var(--fond)}
+body{font:17px/1.45 "Familjen Grotesk",system-ui,sans-serif;color:var(--encre);max-width:460px;margin:0 auto;min-height:100svh;background:var(--papier);padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+@media (min-width:500px){body{margin:28px auto;min-height:0;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px -30px rgba(20,18,16,.5)}}
 svg{width:20px;height:20px;flex:none}
-.pile{max-width:400px;margin:0 auto;display:grid;gap:18px}
-.feuille{background:var(--papier);border:1px solid var(--trait);border-radius:6px;padding:22px 22px 20px}
-.feuille:nth-of-type(2){transform:rotate(.5deg)}
-.feuille:nth-of-type(3){transform:rotate(-.3deg)}
-h2{font-size:19px;line-height:1.2;margin-bottom:12px}
-.etiquette{font:500 12px/1 "Red Hat Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;display:block}
-ol.taches{list-style:none;padding:0;display:grid;gap:12px;counter-reset:t}
-ol.taches li{counter-increment:t;display:grid;grid-template-columns:28px 1fr;color:var(--doux)}
-ol.taches li::before{content:counter(t,decimal-leading-zero);font:500 13px/1.6 "Red Hat Mono",ui-monospace,monospace;color:var(--accent)}
-ol.taches b{color:var(--encre);font-weight:600}
+
+/* Bandeau : le rouge tapa, tressé comme le symbole. */
+.bandeau{height:150px;background:var(--accent);position:relative;overflow:hidden}
+.bandeau::before{content:"";position:absolute;inset:0;opacity:.16;background:
+  repeating-linear-gradient(45deg,var(--sur-accent) 0 2px,transparent 2px 22px),
+  repeating-linear-gradient(-45deg,var(--sur-accent) 0 2px,transparent 2px 22px)}
+.bandeau img{position:absolute;left:20px;top:calc(18px + env(safe-area-inset-top));height:20px;filter:invert(1) sepia(.2) brightness(1.1)}
+
+.tete{text-align:center;padding:0 22px;margin-top:-62px;position:relative}
+.photo{width:124px;height:124px;border-radius:50%;object-fit:cover;object-position:50% 22%;border:5px solid var(--papier);background:var(--fond);display:block;margin:0 auto 14px}
+h1{font-size:28px;line-height:1.1;letter-spacing:-.015em}
+.role{font:500 13px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-top:8px}
+.phrase{color:var(--doux);margin:14px auto 0;max-width:34ch;font-size:16px}
+
+.actions{display:grid;gap:10px;padding:22px 22px 0}
+.b{font:inherit;font-weight:600;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:999px;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .15s ease}
+.b:active{transform:scale(.98)}
+.b.plein{background:var(--accent);color:var(--sur-accent);border:0}
+.b.plein:hover{background:var(--accent-profond)}
+.b.trait{background:transparent;color:var(--encre);border:1.5px solid var(--encre)}
+
+section{padding:26px 22px 0}
+h2{font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--discret);margin:0 0 10px 4px}
+.liste{display:grid;gap:8px}
+.ligne{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid var(--trait);color:var(--encre);text-decoration:none;transition:border-color .15s ease}
+.ligne:hover{border-color:var(--accent)}
+.tuile{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--accent-pale);color:var(--accent);flex:none}
+.txt{display:grid;min-width:0;font-weight:600;overflow-wrap:anywhere}
+.txt small{font-weight:400;font-size:13px;color:var(--discret)}
+.fin{margin-left:auto;color:var(--discret)}
+
+.pied{display:flex;justify-content:space-between;align-items:center;padding:28px 26px 0;font-size:14px;color:var(--discret)}
+.pied a{color:inherit}
+.pied button{font:inherit;color:inherit;background:none;border:0;display:flex;gap:6px;align-items:center;cursor:pointer;padding:6px 0}
+.pied svg{width:16px;height:16px}
+
+/* Feuilles qui montent du bas : formulaire et QR code. */
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:460px;border-radius:18px 18px 0 0;background:var(--papier);color:var(--encre)}
+dialog::backdrop{background:rgba(20,18,16,.45)}
+dialog[open]{animation:monte .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes monte{from{transform:translateY(40px);opacity:.6}}
+@media (prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+@media (min-width:500px){dialog{margin:auto;border-radius:16px}}
+.feuille{padding:22px 22px calc(22px + env(safe-area-inset-bottom))}
+.feuille h3{font-size:21px;line-height:1.2;margin-bottom:6px}
+.feuille p{color:var(--doux);font-size:15px;margin-bottom:16px}
 form{display:grid;gap:10px}
 label{font-size:14px;color:var(--doux);display:grid;gap:4px}
-input,select{font:inherit;font-size:17px;padding:11px 12px;border:1.5px solid var(--trait);border-radius:4px;background:#fff;color:var(--encre);width:100%}
-input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
-button.b{font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:4px;font-weight:600;font-size:17px;border:1.5px solid var(--accent);background:var(--accent);color:var(--sur-accent)}
-.discret{font-size:14px;color:var(--discret)}
-.qr{display:grid;place-items:center;gap:10px;text-align:center}
-.qr img{width:220px;height:220px;background:#fff;padding:10px;border-radius:4px}
-details summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
-details summary::after{content:"+";font-size:22px;color:var(--accent)}
-details[open] summary::after{content:"–"}
-details[open] summary{margin-bottom:14px}
-.pied{margin-top:20px;text-align:center;font-size:14px;color:var(--discret)}
-.pied a{color:inherit}
+input{font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid var(--trait);border-radius:10px;background:#fff;color:var(--encre);width:100%}
+input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.fermer{font:inherit;background:none;border:0;color:var(--discret);cursor:pointer;padding:12px;width:100%}
+.qr{display:grid;place-items:center;text-align:center;gap:8px}
+.qr img{width:240px;height:240px;background:#fff;padding:12px;border-radius:12px;border:1px solid var(--trait)}
 </style>
 </head>
 <body>
-<div class="pile">
-<main class="carte">
-  <img class="logo" src="tefatu.svg" alt="Tefatu">
-  <div class="qui">
-    <img src="jordan.webp" alt="" width="76" height="76">
-    <div>
-      <h1>Jordan Ollivier</h1>
-      <p class="role">Fondateur de Tefatu</p>
-    </div>
-  </div>
+<header class="bandeau"><img src="tefatu.svg" alt="Tefatu"></header>
+
+<div class="tete">
+  <img class="photo" src="jordan.webp" alt="Jordan Ollivier" width="124" height="124">
+  <h1>Jordan Ollivier</h1>
+  <p class="role">Fondateur · Tefatu</p>
   <p class="phrase">Je prépare vos devis, vos réponses aux clients et vos documents à remplir. Vous relisez, vous décidez, vous envoyez.</p>
-  <div class="actions">
-    <a class="b principal" href="jordan-ollivier.vcf" download="Jordan Ollivier.vcf">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M2 21c0-4 3.6-7 8-7s8 3 8 7M19 8v6M16 11h6"/></svg>
-      Ajouter à mes contacts
-    </a>
-    <!-- telephone --><div class="deux" hidden>
-      <a class="b" href="tel:" data-tel>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
-        Appeler
-      </a>
-      <a class="b" href="https://wa.me/" data-wa>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
-        WhatsApp
-      </a>
-    </div><!-- /telephone -->
-    <a class="b" href="mailto:contact@tefatu.fr?subject=On%20s%E2%80%99est%20crois%C3%A9s">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
-      contact@tefatu.fr
-    </a>
-  </div>
-  </main>
-
-<section class="feuille">
-  <span class="etiquette">Ce que je prends en charge</span>
-  <ol class="taches">
-    <li><span><b>Vos devis</b> préparés depuis vos mails et les offres de vos fournisseurs.</span></li>
-    <li><span><b>Vos réponses aux clients</b> rédigées dans votre ton, prêtes à envoyer.</span></li>
-    <li><span><b>Vos documents à remplir</b> : attestations, dossiers d’aide, formulaires.</span></li>
-  </ol>
-  <p class="discret" style="margin-top:14px">Tout reste dans votre boîte mail. Vous relisez, vous décidez, vous envoyez.</p>
-</section>
-
-<section class="feuille">
-  <span class="etiquette">On s’est croisés</span>
-  <h2>Laissez-moi vos coordonnées, je vous recontacte.</h2>
-  <form id="echange">
-    <label>Votre nom<input name="nom" autocomplete="name" required></label>
-    <label>Votre métier<input name="metier" placeholder="plombier, architecte, coiffeuse…"></label>
-    <label>Téléphone ou mail<input name="joindre" autocomplete="tel" required></label>
-    <label>Ce qui vous prend du temps<input name="tache" placeholder="les devis, les relances…"></label>
-    <button class="b" type="submit">Préparer le message</button>
-    <p class="discret">Le message s’ouvre dans votre messagerie, rien n’est enregistré ici.</p>
-  </form>
-</section>
-
-<section class="feuille">
-  <details>
-    <summary>Afficher le QR code</summary>
-    <div class="qr">
-      <img src="qr.svg" alt="QR code vers tefatu.fr/c" width="220" height="220">
-      <p class="discret">tefatu.fr/c</p>
-    </div>
-  </details>
-</section>
-
-<p class="pied"><a href="/">tefatu.fr</a></p>
 </div>
+
+<div class="actions">
+  <a class="b plein" href="jordan-ollivier.vcf" download="Jordan Ollivier.vcf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M2 21c0-4 3.6-7 8-7s8 3 8 7M19 8v6M16 11h6"/></svg>Ajouter aux contacts</a>
+  <button class="b trait" type="button" data-ouvre="infos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Envoyer mes infos</button>
+</div>
+
+<section>
+  <h2>Coordonnées</h2>
+  <div class="liste">
+      <a class="ligne" href="mailto:contact@tefatu.fr"><span class="tuile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span><span class="txt"><small>Mail</small>contact@tefatu.fr</span></a>
+      <a class="ligne" href="https://tefatu.fr"><span class="tuile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg></span><span class="txt"><small>Site</small>tefatu.fr</span></a>
+  </div>
+</section>
+
+<section>
+  <h2>Liens</h2>
+  <div class="liste">
+      <a class="ligne" href="mailto:contact@tefatu.fr?subject=Rendez-vous%20Tefatu&amp;body=Bonjour%20Jordan%2C%0A%0AMon%20m%C3%A9tier%20%3A%20%0ALa%20t%C3%A2che%20qui%20me%20prend%20du%20temps%20%3A%20%0AMes%20disponibilit%C3%A9s%20%3A%20"><span class="tuile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span class="txt"><small>30 minutes, sur un cas réel</small>Prendre rendez-vous</span><span class="fin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+  </div>
+</section>
+
+<footer class="pied">
+  <span>tefatu.fr/c</span>
+  <button type="button" data-ouvre="qr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 17h4v4"/></svg>QR code</button>
+</footer>
+
+<dialog id="infos">
+  <div class="feuille">
+    <h3>On s’est croisés ?</h3>
+    <p>Laissez-moi vos coordonnées, je vous recontacte.</p>
+    <form id="echange">
+      <label>Votre nom<input name="nom" autocomplete="name" required></label>
+      <label>Votre métier<input name="metier" placeholder="plombier, architecte, coiffeuse…"></label>
+      <label>Téléphone ou mail<input name="joindre" autocomplete="tel" required></label>
+      <label>Ce qui vous prend du temps<input name="tache" placeholder="les devis, les relances…"></label>
+      <button class="b plein" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Envoyer</button>
+    </form>
+    <button class="fermer" type="button" data-ferme>Fermer</button>
+  </div>
+</dialog>
+
+<dialog id="qr">
+  <div class="feuille qr">
+    <img src="qr.svg" alt="QR code vers tefatu.fr/c" width="240" height="240">
+    <p>Scannez pour retrouver cette carte.</p>
+    <button class="fermer" type="button" data-ferme>Fermer</button>
+  </div>
+</dialog>
+
 <script>
+for (const b of document.querySelectorAll("[data-ouvre]")) b.addEventListener("click", () => document.getElementById(b.dataset.ouvre).showModal());
+for (const b of document.querySelectorAll("[data-ferme]")) b.addEventListener("click", () => b.closest("dialog").close());
+for (const d of document.querySelectorAll("dialog")) d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+// Pour l'instant, rien n'est stocké : le message part de la messagerie du visiteur vers contact@tefatu.fr.
 document.getElementById("echange").addEventListener("submit", (e) => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(e.target));

@@ -7,7 +7,8 @@ Pages publiques de tefatu.fr (GitHub Pages). Aucun code ni donnée du service.
 Les puces NFC et le QR code portent **`https://tefatu.fr/c`**, jamais autre chose : pour changer la carte,
 on modifie la page, pas les puces déjà distribuées.
 
-- `c/index.html` : la page (photo, « Ajouter à mes contacts », mail, et Appeler/WhatsApp si un numéro est renseigné).
-- `c/jordan-ollivier.vcf` et `c/qr.svg` : la fiche contact et le QR code, générés.
-- Rien n'est stocké : le formulaire « On s'est croisés » prépare un mail vers contact@tefatu.fr.
-- Changer une coordonnée : éditer `CARTE` dans `scripts/carte.ts`, puis `bun scripts/carte.ts`.
+- Tout se règle dans `CARTE` (`scripts/carte.ts`) : nom, titre, phrase, mail, téléphone, LinkedIn, liens.
+- `bun install` une fois, puis `bun scripts/carte.ts` régénère `c/index.html` (depuis `scripts/carte.modele.html`),
+  `c/jordan-ollivier.vcf` et `c/qr.svg`. Ne pas modifier `c/index.html` à la main.
+- Aperçu local : servir le dossier (port 4390) et ouvrir `/c/`.
+- Rien n’est stocké pour l’instant : « Envoyer mes infos » prépare un mail vers contact@tefatu.fr.

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Page générée par `bun scripts/carte.ts` depuis scripts/carte.modele.html : ne pas modifier c/index.html à la main. -->
+<title>{{NOM}} · {{SOCIETE}}</title>
+<meta name="description" content="{{NOM}}, {{TITRE}} de {{SOCIETE}}.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#9c3117">
+<link rel="preload" href="familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Familjen Grotesk";src:url("familjen-grotesk-latin.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Red Hat Mono";src:url("red-hat-mono-latin.woff2") format("woff2");font-weight:400 600;font-display:swap}
+/* Couleurs de la marque (packages/documents/src/jetons-marque.ts du dépôt Tefatu). */
+:root{--fond:#e6d8c0;--fond-2:#dccab0;--papier:#fbf7ef;--encre:#141210;--doux:#4a4036;--discret:#8a7a66;--accent:#9c3117;--accent-profond:#6b2412;--sur-accent:#f6efe2;--accent-pale:#f8e9df;--trait:#cabeac;--mono:"Red Hat Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+html{background:var(--fond)}
+body{font:17px/1.45 "Familjen Grotesk",system-ui,sans-serif;color:var(--encre);max-width:460px;margin:0 auto;min-height:100svh;background:var(--papier);padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+@media (min-width:500px){body{margin:28px auto;min-height:0;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px -30px rgba(20,18,16,.5)}}
+svg{width:20px;height:20px;flex:none}
+
+/* Bandeau : le rouge tapa, tressé comme le symbole. */
+.bandeau{height:150px;background:var(--accent);position:relative;overflow:hidden}
+.bandeau::before{content:"";position:absolute;inset:0;opacity:.16;background:
+  repeating-linear-gradient(45deg,var(--sur-accent) 0 2px,transparent 2px 22px),
+  repeating-linear-gradient(-45deg,var(--sur-accent) 0 2px,transparent 2px 22px)}
+.bandeau img{position:absolute;left:20px;top:calc(18px + env(safe-area-inset-top));height:20px;filter:invert(1) sepia(.2) brightness(1.1)}
+
+.tete{text-align:center;padding:0 22px;margin-top:-62px;position:relative}
+.photo{width:124px;height:124px;border-radius:50%;object-fit:cover;object-position:50% 22%;border:5px solid var(--papier);background:var(--fond);display:block;margin:0 auto 14px}
+h1{font-size:28px;line-height:1.1;letter-spacing:-.015em}
+.role{font:500 13px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-top:8px}
+.phrase{color:var(--doux);margin:14px auto 0;max-width:34ch;font-size:16px}
+
+.actions{display:grid;gap:10px;padding:22px 22px 0}
+.b{font:inherit;font-weight:600;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:999px;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .15s ease}
+.b:active{transform:scale(.98)}
+.b.plein{background:var(--accent);color:var(--sur-accent);border:0}
+.b.plein:hover{background:var(--accent-profond)}
+.b.trait{background:transparent;color:var(--encre);border:1.5px solid var(--encre)}
+
+section{padding:26px 22px 0}
+h2{font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--discret);margin:0 0 10px 4px}
+.liste{display:grid;gap:8px}
+.ligne{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid var(--trait);color:var(--encre);text-decoration:none;transition:border-color .15s ease}
+.ligne:hover{border-color:var(--accent)}
+.tuile{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--accent-pale);color:var(--accent);flex:none}
+.txt{display:grid;min-width:0;font-weight:600;overflow-wrap:anywhere}
+.txt small{font-weight:400;font-size:13px;color:var(--discret)}
+.fin{margin-left:auto;color:var(--discret)}
+
+.pied{display:flex;justify-content:space-between;align-items:center;padding:28px 26px 0;font-size:14px;color:var(--discret)}
+.pied a{color:inherit}
+.pied button{font:inherit;color:inherit;background:none;border:0;display:flex;gap:6px;align-items:center;cursor:pointer;padding:6px 0}
+.pied svg{width:16px;height:16px}
+
+/* Feuilles qui montent du bas : formulaire et QR code. */
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:460px;border-radius:18px 18px 0 0;background:var(--papier);color:var(--encre)}
+dialog::backdrop{background:rgba(20,18,16,.45)}
+dialog[open]{animation:monte .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes monte{from{transform:translateY(40px);opacity:.6}}
+@media (prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+@media (min-width:500px){dialog{margin:auto;border-radius:16px}}
+.feuille{padding:22px 22px calc(22px + env(safe-area-inset-bottom))}
+.feuille h3{font-size:21px;line-height:1.2;margin-bottom:6px}
+.feuille p{color:var(--doux);font-size:15px;margin-bottom:16px}
+form{display:grid;gap:10px}
+label{font-size:14px;color:var(--doux);display:grid;gap:4px}
+input{font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid var(--trait);border-radius:10px;background:#fff;color:var(--encre);width:100%}
+input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.fermer{font:inherit;background:none;border:0;color:var(--discret);cursor:pointer;padding:12px;width:100%}
+.qr{display:grid;place-items:center;text-align:center;gap:8px}
+.qr img{width:240px;height:240px;background:#fff;padding:12px;border-radius:12px;border:1px solid var(--trait)}
+</style>
+</head>
+<body>
+<header class="bandeau"><img src="tefatu.svg" alt="{{SOCIETE}}"></header>
+
+<div class="tete">
+  <img class="photo" src="jordan.webp" alt="{{NOM}}" width="124" height="124">
+  <h1>{{NOM}}</h1>
+  <p class="role">{{TITRE}} · {{SOCIETE}}</p>
+  <p class="phrase">{{PHRASE}}</p>
+</div>
+
+<div class="actions">
+  <a class="b plein" href="jordan-ollivier.vcf" download="{{NOM}}.vcf">{{ICONE_CONTACT}}Ajouter aux contacts</a>
+  <button class="b trait" type="button" data-ouvre="infos">{{ICONE_ENVOYER}}Envoyer mes infos</button>
+</div>
+
+<section>
+  <h2>Coordonnées</h2>
+  <div class="liste">
+      {{COORDONNEES}}
+  </div>
+</section>
+
+<section>
+  <h2>Liens</h2>
+  <div class="liste">
+      {{LIENS}}
+  </div>
+</section>
+
+<footer class="pied">
+  <span>{{URL_COURTE}}</span>
+  <button type="button" data-ouvre="qr">{{ICONE_QR}}QR code</button>
+</footer>
+
+<dialog id="infos">
+  <div class="feuille">
+    <h3>On s’est croisés ?</h3>
+    <p>Laissez-moi vos coordonnées, je vous recontacte.</p>
+    <form id="echange">
+      <label>Votre nom<input name="nom" autocomplete="name" required></label>
+      <label>Votre métier<input name="metier" placeholder="plombier, architecte, coiffeuse…"></label>
+      <label>Téléphone ou mail<input name="joindre" autocomplete="tel" required></label>
+      <label>Ce qui vous prend du temps<input name="tache" placeholder="les devis, les relances…"></label>
+      <button class="b plein" type="submit">{{ICONE_ENVOYER}}Envoyer</button>
+    </form>
+    <button class="fermer" type="button" data-ferme>Fermer</button>
+  </div>
+</dialog>
+
+<dialog id="qr">
+  <div class="feuille qr">
+    <img src="qr.svg" alt="QR code vers {{URL_COURTE}}" width="240" height="240">
+    <p>Scannez pour retrouver cette carte.</p>
+    <button class="fermer" type="button" data-ferme>Fermer</button>
+  </div>
+</dialog>
+
+<script>
+for (const b of document.querySelectorAll("[data-ouvre]")) b.addEventListener("click", () => document.getElementById(b.dataset.ouvre).showModal());
+for (const b of document.querySelectorAll("[data-ferme]")) b.addEventListener("click", () => b.closest("dialog").close());
+for (const d of document.querySelectorAll("dialog")) d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+// Pour l'instant, rien n'est stocké : le message part de la messagerie du visiteur vers {{MAIL}}.
+document.getElementById("echange").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  const corps = ["Bonjour Jordan,", "", "On s’est croisés. Voici mes coordonnées :", "",
+    "Nom : " + d.nom, "Métier : " + (d.metier || "—"), "Me joindre : " + d.joindre,
+    "Ce qui me prend du temps : " + (d.tache || "—")].join("\n");
+  location.href = "mailto:{{MAIL}}?subject=" + encodeURIComponent("Carte Tefatu : " + d.nom) + "&body=" + encodeURIComponent(corps);
+});
+</script>
+</body>
+</html>
