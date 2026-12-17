@@ -15,9 +15,9 @@
 /* Couleurs de la marque (packages/documents/src/jetons-marque.ts du dépôt Tefatu). */
 :root{--fond:#e6d8c0;--fond-2:#dccab0;--papier:#fbf7ef;--encre:#141210;--doux:#4a4036;--discret:#8a7a66;--accent:#9c3117;--accent-profond:#6b2412;--sur-accent:#f6efe2;--accent-pale:#f8e9df;--trait:#cabeac;--mono:"Red Hat Mono",ui-monospace,monospace}
 *{box-sizing:border-box;margin:0}
-html{background:var(--fond)}
+html{background:var(--fond);overflow-y:auto}
 body{font:17px/1.45 "Familjen Grotesk",system-ui,sans-serif;color:var(--encre);max-width:460px;margin:0 auto;min-height:100svh;background:var(--papier);padding-bottom:calc(28px + env(safe-area-inset-bottom))}
-@media (min-width:500px){body{margin:28px auto;min-height:0;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px -30px rgba(20,18,16,.5)}}
+@media (min-width:500px){body{margin:28px auto;min-height:0;border-radius:14px;overflow:clip;box-shadow:0 24px 60px -30px rgba(20,18,16,.5)}}
 svg{width:20px;height:20px;flex:none}
 
 /* Bandeau : le rouge tapa, tressé comme le symbole. */
