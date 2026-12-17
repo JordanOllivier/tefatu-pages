@@ -11,4 +11,4 @@ on modifie la page, pas les puces déjà distribuées.
 - `bun install` une fois, puis `bun scripts/carte.ts` régénère `c/index.html` (depuis `scripts/carte.modele.html`),
   `c/jordan-ollivier.vcf` et `c/qr.svg`. Ne pas modifier `c/index.html` à la main.
 - Aperçu local : servir le dossier (port 4390) et ouvrir `/c/`.
-- Rien n’est stocké pour l’instant : « Envoyer mes infos » prépare un mail vers contact@tefatu.fr.
+- Rien n’est stocké pour l’instant : « Envoyer mes infos » prépare un mail vers jordan@tefatu.fr.

@@ -27,7 +27,7 @@ const CARTE = {
   societe: "Tefatu",
   phrase:
     "Je prépare vos devis, vos réponses aux clients et vos documents à remplir. Vous relisez, vous décidez, vous envoyez.",
-  mail: "contact@tefatu.fr",
+  mail: "jordan@tefatu.fr",
   /** Format international, ex. "+33612345678". Vide = ni Appeler ni WhatsApp. */
   telephone: "",
   site: "https://tefatu.fr",
@@ -37,7 +37,7 @@ const CARTE = {
     {
       libelle: "Prendre rendez-vous",
       detail: "30 minutes, sur un cas réel",
-      url: "mailto:contact@tefatu.fr?subject=Rendez-vous%20Tefatu&body=Bonjour%20Jordan%2C%0A%0AMon%20m%C3%A9tier%20%3A%20%0ALa%20t%C3%A2che%20qui%20me%20prend%20du%20temps%20%3A%20%0AMes%20disponibilit%C3%A9s%20%3A%20",
+      url: "mailto:jordan@tefatu.fr?subject=Rendez-vous%20Tefatu&body=Bonjour%20Jordan%2C%0A%0AMon%20m%C3%A9tier%20%3A%20%0ALa%20t%C3%A2che%20qui%20me%20prend%20du%20temps%20%3A%20%0AMes%20disponibilit%C3%A9s%20%3A%20",
       icone: "agenda",
     },
   ] as Lien[],
