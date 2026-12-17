@@ -42,6 +42,9 @@ const CARTE = {
     },
   ] as Lien[],
   url: "https://tefatu.fr/c",
+  /** Suivi des lectures et des contacts (ticket #520 de Tefatu), ex. "https://carte.tefatu.fr:8443". Vide = aucun appel
+   * réseau : « Envoyer mes infos » ouvre un mail. Chaque puce porte son nom dans son URL : tefatu.fr/c?p=bureau. */
+  suivi: "",
 };
 
 const racine = join(import.meta.dir, "..");
@@ -108,6 +111,7 @@ const valeurs: Record<string, string> = {
   ICONE_ENVOYER: svg("envoyer"),
   ICONE_QR: svg("qr"),
   URL_COURTE: h(CARTE.url.replace(/^https:\/\//, "")),
+  SUIVI: JSON.stringify(CARTE.suivi),
 };
 const modele = readFileSync(join(racine, "scripts", "carte.modele.html"), "utf8");
 const page = modele.replace(/\{\{(\w+)\}\}/g, (_: string, k: string) => {

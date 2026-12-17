@@ -70,6 +70,8 @@ label{font-size:14px;color:var(--doux);display:grid;gap:4px}
 input{font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid var(--trait);border-radius:10px;background:#fff;color:var(--encre);width:100%}
 input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
 .fermer{font:inherit;background:none;border:0;color:var(--discret);cursor:pointer;padding:12px;width:100%}
+.piege{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.merci{font-size:17px;color:var(--encre);background:var(--accent-pale);border-radius:10px;padding:16px;margin:0 0 8px}
 .qr{display:grid;place-items:center;text-align:center;gap:8px}
 .qr img{width:240px;height:240px;background:#fff;padding:12px;border-radius:12px;border:1px solid var(--trait)}
 </style>
@@ -118,6 +120,7 @@ input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(
       <label>Votre métier<input name="metier" placeholder="plombier, architecte, coiffeuse…"></label>
       <label>Téléphone ou mail<input name="joindre" autocomplete="tel" required></label>
       <label>Ce qui vous prend du temps<input name="tache" placeholder="les devis, les relances…"></label>
+      <input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="piege">
       <button class="b plein" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Envoyer</button>
     </form>
     <button class="fermer" type="button" data-ferme>Fermer</button>
@@ -133,17 +136,42 @@ input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(
 </dialog>
 
 <script>
+const SUIVI = "";
+const puce = (new URLSearchParams(location.search).get("p") || "direct").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 24) || "direct";
+// Une lecture par chargement ; « nouveau » une seule fois par appareil et par jour. Rien d'autre ne part.
+if (SUIVI) {
+  const jour = new Date().toISOString().slice(0, 10);
+  let nouveau = "0";
+  try { if (localStorage.getItem("carte-jour") !== jour) { localStorage.setItem("carte-jour", jour); nouveau = "1"; } } catch {}
+  fetch(SUIVI + "/s?p=" + encodeURIComponent(puce) + "&n=" + nouveau, { mode: "no-cors", keepalive: true }).catch(() => {});
+}
 for (const b of document.querySelectorAll("[data-ouvre]")) b.addEventListener("click", () => document.getElementById(b.dataset.ouvre).showModal());
 for (const b of document.querySelectorAll("[data-ferme]")) b.addEventListener("click", () => b.closest("dialog").close());
 for (const d of document.querySelectorAll("dialog")) d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
-// Pour l'instant, rien n'est stocké : le message part de la messagerie du visiteur vers jordan@tefatu.fr.
-document.getElementById("echange").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const d = Object.fromEntries(new FormData(e.target));
+const versMail = (d) => {
   const corps = ["Bonjour Jordan,", "", "On s’est croisés. Voici mes coordonnées :", "",
     "Nom : " + d.nom, "Métier : " + (d.metier || "—"), "Me joindre : " + d.joindre,
     "Ce qui me prend du temps : " + (d.tache || "—")].join("\n");
   location.href = "mailto:jordan@tefatu.fr?subject=" + encodeURIComponent("Carte Tefatu : " + d.nom) + "&body=" + encodeURIComponent(corps);
+};
+// Avec le suivi, le contact est rangé et Jordan prévenu ; sans lui, ou si l'envoi échoue, le message s'ouvre dans la
+// messagerie du visiteur. Le jeton rend un double appui inoffensif.
+const jeton = Array.from(crypto.getRandomValues(new Uint8Array(12)), (o) => o.toString(16).padStart(2, "0")).join("");
+document.getElementById("echange").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  if (!SUIVI) return versMail(d);
+  const bouton = e.target.querySelector("button[type=submit]");
+  bouton.disabled = true;
+  try {
+    const r = await fetch(SUIVI + "/l", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ ...d, puce, jeton }) });
+    if (!r.ok) throw new Error(String(r.status));
+    e.target.replaceWith(Object.assign(document.createElement("p"), { className: "merci", textContent: "Merci " + d.nom + ", c'est noté. Je vous recontacte très vite." }));
+  } catch {
+    versMail(d);
+  } finally {
+    bouton.disabled = false;
+  }
 });
 </script>
 </body>
