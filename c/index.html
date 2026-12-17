@@ -9,10 +9,11 @@
 <meta name="theme-color" content="#e6d8c0">
 <link rel="preload" href="familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Red Hat Mono";src:url("red-hat-mono-latin.woff2") format("woff2");font-weight:400 600;font-display:swap}
 @font-face{font-family:"Familjen Grotesk";src:url("familjen-grotesk-latin.woff2") format("woff2");font-weight:400 700;font-display:swap}
 :root{--fond:#e6d8c0;--papier:#fbf7ef;--encre:#141210;--doux:#4a4036;--discret:#8a7a66;--accent:#9c3117;--accent-profond:#6b2412;--sur-accent:#f6efe2;--trait:#cabeac}
 *{box-sizing:border-box;margin:0}
-body{font:17px/1.5 "Familjen Grotesk",system-ui,sans-serif;background:var(--fond);color:var(--encre);min-height:100svh;display:grid;place-items:center;padding:24px 18px calc(24px + env(safe-area-inset-bottom))}
+body{font:17px/1.5 "Familjen Grotesk",system-ui,sans-serif;background:var(--fond);color:var(--encre);min-height:100svh;padding:28px 18px calc(24px + env(safe-area-inset-bottom))}
 .carte{width:100%;max-width:400px;background:var(--papier);border:1px solid var(--trait);border-radius:6px;padding:28px 24px 24px;box-shadow:0 1px 0 var(--trait),0 18px 40px -24px rgba(20,18,16,.45);transform:rotate(-.6deg);animation:pose .6s cubic-bezier(.2,.8,.2,1) both}
 @keyframes pose{from{transform:translateY(14px) rotate(-2.5deg)}}
 @media (prefers-reduced-motion:reduce){.carte{animation:none}}
@@ -30,11 +31,34 @@ a.b.principal{background:var(--accent);border-color:var(--accent);color:var(--su
 a.b.principal:hover{background:var(--accent-profond)}
 .deux[hidden]{display:none}.deux{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 svg{width:20px;height:20px;flex:none}
+.pile{max-width:400px;margin:0 auto;display:grid;gap:18px}
+.feuille{background:var(--papier);border:1px solid var(--trait);border-radius:6px;padding:22px 22px 20px}
+.feuille:nth-of-type(2){transform:rotate(.5deg)}
+.feuille:nth-of-type(3){transform:rotate(-.3deg)}
+h2{font-size:19px;line-height:1.2;margin-bottom:12px}
+.etiquette{font:500 12px/1 "Red Hat Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;display:block}
+ol.taches{list-style:none;padding:0;display:grid;gap:12px;counter-reset:t}
+ol.taches li{counter-increment:t;display:grid;grid-template-columns:28px 1fr;color:var(--doux)}
+ol.taches li::before{content:counter(t,decimal-leading-zero);font:500 13px/1.6 "Red Hat Mono",ui-monospace,monospace;color:var(--accent)}
+ol.taches b{color:var(--encre);font-weight:600}
+form{display:grid;gap:10px}
+label{font-size:14px;color:var(--doux);display:grid;gap:4px}
+input,select{font:inherit;font-size:17px;padding:11px 12px;border:1.5px solid var(--trait);border-radius:4px;background:#fff;color:var(--encre);width:100%}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+button.b{font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:4px;font-weight:600;font-size:17px;border:1.5px solid var(--accent);background:var(--accent);color:var(--sur-accent)}
+.discret{font-size:14px;color:var(--discret)}
+.qr{display:grid;place-items:center;gap:10px;text-align:center}
+.qr img{width:220px;height:220px;background:#fff;padding:10px;border-radius:4px}
+details summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details summary::after{content:"+";font-size:22px;color:var(--accent)}
+details[open] summary::after{content:"–"}
+details[open] summary{margin-bottom:14px}
 .pied{margin-top:20px;text-align:center;font-size:14px;color:var(--discret)}
 .pied a{color:inherit}
 </style>
 </head>
 <body>
+<div class="pile">
 <main class="carte">
   <img class="logo" src="tefatu.svg" alt="Tefatu">
   <div class="qui">
@@ -65,7 +89,52 @@ svg{width:20px;height:20px;flex:none}
       contact@tefatu.fr
     </a>
   </div>
-  <p class="pied"><a href="/">tefatu.fr</a></p>
-</main>
+  </main>
+
+<section class="feuille">
+  <span class="etiquette">Ce que je prends en charge</span>
+  <ol class="taches">
+    <li><span><b>Vos devis</b> préparés depuis vos mails et les offres de vos fournisseurs.</span></li>
+    <li><span><b>Vos réponses aux clients</b> rédigées dans votre ton, prêtes à envoyer.</span></li>
+    <li><span><b>Vos documents à remplir</b> : attestations, dossiers d’aide, formulaires.</span></li>
+  </ol>
+  <p class="discret" style="margin-top:14px">Tout reste dans votre boîte mail. Vous relisez, vous décidez, vous envoyez.</p>
+</section>
+
+<section class="feuille">
+  <span class="etiquette">On s’est croisés</span>
+  <h2>Laissez-moi vos coordonnées, je vous recontacte.</h2>
+  <form id="echange">
+    <label>Votre nom<input name="nom" autocomplete="name" required></label>
+    <label>Votre métier<input name="metier" placeholder="plombier, architecte, coiffeuse…"></label>
+    <label>Téléphone ou mail<input name="joindre" autocomplete="tel" required></label>
+    <label>Ce qui vous prend du temps<input name="tache" placeholder="les devis, les relances…"></label>
+    <button class="b" type="submit">Préparer le message</button>
+    <p class="discret">Le message s’ouvre dans votre messagerie, rien n’est enregistré ici.</p>
+  </form>
+</section>
+
+<section class="feuille">
+  <details>
+    <summary>Afficher le QR code</summary>
+    <div class="qr">
+      <img src="qr.svg" alt="QR code vers tefatu.fr/c" width="220" height="220">
+      <p class="discret">tefatu.fr/c</p>
+    </div>
+  </details>
+</section>
+
+<p class="pied"><a href="/">tefatu.fr</a></p>
+</div>
+<script>
+document.getElementById("echange").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  const corps = ["Bonjour Jordan,", "", "On s’est croisés. Voici mes coordonnées :", "",
+    "Nom : " + d.nom, "Métier : " + (d.metier || "—"), "Me joindre : " + d.joindre,
+    "Ce qui me prend du temps : " + (d.tache || "—")].join("\n");
+  location.href = "mailto:contact@tefatu.fr?subject=" + encodeURIComponent("Carte Tefatu : " + d.nom) + "&body=" + encodeURIComponent(corps);
+});
+</script>
 </body>
 </html>

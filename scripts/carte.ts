@@ -62,3 +62,9 @@ const miseAJour = html.replace(bloc, (_, debut, _cache, corps: string, fin) => {
 });
 writeFileSync(page, miseAJour);
 console.log(`c/index.html : boutons Appeler et WhatsApp ${CARTE.telephone ? "affichés" : "masqués"}.`);
+
+// QR code de la même URL : à montrer depuis le téléphone, et à graver plus tard sur la carte définitive.
+const QRCode = (await import("qrcode")).default;
+const qr = await QRCode.toString("https://tefatu.fr/c", { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#141210", light: "#ffffff" } });
+writeFileSync(join(racine, "c", "qr.svg"), qr);
+console.log("c/qr.svg écrit (https://tefatu.fr/c).");
