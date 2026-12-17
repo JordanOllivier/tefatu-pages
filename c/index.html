@@ -136,7 +136,7 @@ input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(
 </dialog>
 
 <script>
-const SUIVI = "";
+const SUIVI = "https://carte.tefatu.fr:8443";
 const puce = (new URLSearchParams(location.search).get("p") || "direct").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 24) || "direct";
 // Une lecture par chargement ; « nouveau » une seule fois par appareil et par jour. Rien d'autre ne part.
 if (SUIVI) {

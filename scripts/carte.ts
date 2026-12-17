@@ -44,7 +44,7 @@ const CARTE = {
   url: "https://tefatu.fr/c",
   /** Suivi des lectures et des contacts (ticket #520 de Tefatu), ex. "https://carte.tefatu.fr:8443". Vide = aucun appel
    * réseau : « Envoyer mes infos » ouvre un mail. Chaque puce porte son nom dans son URL : tefatu.fr/c?p=bureau. */
-  suivi: "",
+  suivi: "https://carte.tefatu.fr:8443",
 };
 
 const racine = join(import.meta.dir, "..");
