@@ -137,12 +137,26 @@ input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(
 <script>
 const SUIVI = {{SUIVI}};
 const puce = (new URLSearchParams(location.search).get("p") || "direct").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 24) || "direct";
-// Une lecture par chargement ; « nouveau » une seule fois par appareil et par jour. Rien d'autre ne part.
+// Une lecture par chargement ; « nouveau » une seule fois par appareil et par jour. Puis un compte par geste (ajouter
+// aux contacts, formulaire, mail, rendez-vous, site, QR) : le nom du geste et la puce, rien sur le visiteur.
 if (SUIVI) {
   const jour = new Date().toISOString().slice(0, 10);
   let nouveau = "0";
   try { if (localStorage.getItem("carte-jour") !== jour) { localStorage.setItem("carte-jour", jour); nouveau = "1"; } } catch {}
   fetch(SUIVI + "/s?p=" + encodeURIComponent(puce) + "&n=" + nouveau, { mode: "no-cors", keepalive: true }).catch(() => {});
+  const geste = (el) => {
+    if (el.matches("a[download]")) return "contact";
+    if (el.matches("[data-ouvre]")) return el.dataset.ouvre === "infos" ? "infos" : el.dataset.ouvre === "qr" ? "qr" : null;
+    const href = el.getAttribute("href") || "";
+    if (href.startsWith("mailto:")) return href.includes("Rendez-vous") ? "rdv" : "mail";
+    if (href.startsWith("https://tefatu.fr")) return "site";
+    return null;
+  };
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("a, [data-ouvre]");
+    const a = el && geste(el);
+    if (a) fetch(SUIVI + "/s?p=" + encodeURIComponent(puce) + "&a=" + a, { mode: "no-cors", keepalive: true }).catch(() => {});
+  }, true);
 }
 for (const b of document.querySelectorAll("[data-ouvre]")) b.addEventListener("click", () => document.getElementById(b.dataset.ouvre).showModal());
 for (const b of document.querySelectorAll("[data-ferme]")) b.addEventListener("click", () => b.closest("dialog").close());
