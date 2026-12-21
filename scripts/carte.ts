@@ -28,8 +28,10 @@ const CARTE = {
   phrase:
     "Je prépare vos devis, vos réponses aux clients et vos documents à remplir. Vous relisez, vous décidez, vous envoyez.",
   mail: "jordan@tefatu.fr",
-  /** Format international, ex. "+33612345678". Vide = ni Appeler ni WhatsApp. */
-  telephone: "",
+  /** Format international, ex. "+33612345678". Le numéro renseigné est public dans la vCard. */
+  telephone: "+33627442561",
+  afficherTelephone: true,
+  afficherWhatsApp: true,
   site: "https://tefatu.fr",
   /** Vide = masqué. */
   linkedin: "",
@@ -92,8 +94,8 @@ const ligne = (icone: Icone, petit: string, texte: string, url: string, fleche =
 const telLisible = CARTE.telephone.replace(/^\+33/, "0").replace(/(\d{2})(?=\d)/g, "$1 ");
 const coordonnees = [
   ligne("mail", "Mail", CARTE.mail, `mailto:${CARTE.mail}`),
-  ...(CARTE.telephone ? [ligne("tel", "Téléphone", telLisible, `tel:${CARTE.telephone}`)] : []),
-  ...(CARTE.telephone ? [ligne("whatsapp", "WhatsApp", "M’écrire", `https://wa.me/${numero}`)] : []),
+  ...(CARTE.telephone && CARTE.afficherTelephone ? [ligne("tel", "Appeler", telLisible, `tel:${CARTE.telephone}`)] : []),
+  ...(CARTE.telephone && CARTE.afficherWhatsApp ? [ligne("whatsapp", "WhatsApp", "M’écrire", `https://wa.me/${numero}`)] : []),
   ligne("site", "Site", CARTE.site.replace(/^https:\/\//, ""), CARTE.site),
   ...(CARTE.linkedin ? [ligne("linkedin", "LinkedIn", "Mon profil", CARTE.linkedin)] : []),
 ].join("\n      ");
