@@ -34,7 +34,7 @@ const CARTE = {
   afficherWhatsApp: true,
   site: "https://tefatu.fr",
   /** Vide = masqué. */
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/jordan-ollivier-72023a53",
   liens: [
     {
       libelle: "Prendre rendez-vous",
