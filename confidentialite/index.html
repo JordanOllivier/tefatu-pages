@@ -23,13 +23,23 @@
   th, td { text-align: left; vertical-align: top; padding: .55rem .5rem; border-bottom: 1px solid var(--trait); }
   th { font-weight: 600; }
   .tableau { overflow-x: auto; }
+  @media (max-width: 600px) {
+    thead { display: none; }
+    table, tbody, tr, td { display: block; }
+    tr { padding: .8rem 0; border-bottom: 1px solid var(--trait); }
+    td { padding: .2rem 0; border: 0; }
+    td:nth-child(1) { font-weight: 600; }
+    td:nth-child(2)::before { content: "Données : "; color: var(--doux); }
+    td:nth-child(3)::before { content: "Pourquoi : "; color: var(--doux); }
+    td:nth-child(4)::before { content: "Durée : "; color: var(--doux); }
+  }
   footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--trait); color: var(--doux); font-size: .9rem; }
 </style>
 </head>
 <body>
 <main>
 <h1>Politique de confidentialité</h1>
-<p class="date">Tefatu · version du 30 novembre 2026</p>
+<p class="date">Tefatu · version du 26 décembre 2026</p>
 
 <p>Tefatu est un service qui prend en charge une partie du travail administratif des artisans et des petites
 entreprises : préparer des devis, trier les demandes, rédiger des réponses à relire. Cette page dit quelles
@@ -37,20 +47,30 @@ données nous traitons, pourquoi, avec qui, et comment exercer vos droits.</p>
 
 <h2>Qui est responsable</h2>
 <p>Jordan Ollivier, nom commercial « Tefatu ». Pour toute question sur vos données :
-<a href="mailto:jordan.ollivier@gmail.com">jordan.ollivier@gmail.com</a>. Tefatu n'a pas désigné de délégué à la protection des données.</p>
+<a href="mailto:jordan@tefatu.fr">jordan@tefatu.fr</a>. Tefatu n'a pas désigné de délégué à la protection des données.</p>
 
 <h2>Ce que nous traitons</h2>
 <div class="tableau">
 <table>
-<thead><tr><th>Situation</th><th>Données</th><th>Pourquoi</th><th>Durée</th></tr></thead>
+<thead><tr><th>Situation</th><th>Données</th><th>Pourquoi, et sur quelle base</th><th>Durée</th></tr></thead>
 <tbody>
+<tr><td>Vous visitez nos pages</td><td>Adresse IP et données techniques de connexion, reçues par l'hébergeur</td><td>Afficher et protéger les pages ; intérêt légitime</td><td>Fixée par l'hébergeur, GitHub</td></tr>
+<tr><td>Vous ouvrez la carte de visite de Jordan (<a href="/c/">tefatu.fr/c</a>)</td><td>Nombre d'ouvertures et de boutons utilisés, par carte et par jour</td><td>Savoir si la carte sert ; intérêt légitime</td><td>Totaux sans nom ni adresse IP, gardés tant que la carte est en service</td></tr>
+<tr><td>Vous envoyez vos coordonnées depuis la carte</td><td>Nom, téléphone ou mail ; si vous les donnez, votre métier et ce qui vous prend du temps ; date et carte utilisée</td><td>Vous recontacter, à votre demande ; mesures avant un contrat, ou intérêt légitime</td><td>3 ans après le dernier échange</td></tr>
+<tr><td>Vous nous écrivez</td><td>Votre message et vos coordonnées</td><td>Vous répondre ; mesures avant un contrat, ou intérêt légitime</td><td>3 ans après le dernier échange</td></tr>
 <tr><td>Vous êtes client de Tefatu</td><td>Identité de l'entreprise, contact, contrat, facturation</td><td>Exécuter le contrat ; obligations comptables</td><td>Durée du contrat, puis le délai légal de conservation des pièces comptables</td></tr>
-<tr><td>Vous écrivez au numéro WhatsApp de Tefatu</td><td>Votre numéro, vos messages, vocaux et photos, nos réponses</td><td>Préparer ce que vous demandez (devis, réponse, information sur un dossier)</td><td>Le temps du contrat de votre entreprise avec Tefatu</td></tr>
-<tr><td>Vous nous contactez</td><td>Votre message et votre adresse</td><td>Vous répondre</td><td>3 ans après le dernier échange</td></tr>
+<tr><td>Vous écrivez au numéro WhatsApp de Tefatu</td><td>Votre numéro, vos messages, vocaux et photos, nos réponses</td><td>Préparer ce que vous demandez (devis, réponse, information sur un dossier) ; contrat avec votre entreprise</td><td>Le temps du contrat de votre entreprise avec Tefatu</td></tr>
 </tbody>
 </table>
 </div>
 <p>Nous ne vendons ni ne louons aucune donnée, et nous ne nous en servons pas pour de la publicité.</p>
+
+<h2>La carte de visite</h2>
+<ul>
+<li>La page de la carte n'utilise pas de cookie. Elle note seulement la date du jour dans votre navigateur, pour ne pas compter deux fois le même appareil. Cette date ne nous est pas envoyée et ne sert pas à vous reconnaître.</li>
+<li>Pour l'effacer, videz les données du site tefatu.fr dans votre navigateur.</li>
+<li>Le formulaire est facultatif. Votre nom et un moyen de vous joindre sont nécessaires pour vous recontacter, le reste est libre.</li>
+</ul>
 
 <h2>WhatsApp</h2>
 <ul>
@@ -61,20 +81,23 @@ données nous traitons, pourquoi, avec qui, et comment exercer vos droits.</p>
 </ul>
 
 <h2>Avec qui ces données sont partagées</h2>
-<p>Seul l'opérateur de Tefatu y a accès. Des prestataires techniques les traitent pour notre compte, chacun lié par un accord de traitement :</p>
+<p>Seul l'opérateur de Tefatu y a accès. Des prestataires techniques les reçoivent, chacun pour son rôle :</p>
 <ul>
+<li><strong>GitHub</strong> (États-Unis) : hébergement de ces pages et de la carte de visite ;</li>
+<li><strong>Google</strong> (Google Workspace) : notre messagerie ;</li>
+<li><strong>Slack</strong> (États-Unis) : alerte envoyée à Jordan quand vous laissez vos coordonnées sur la carte, avec ce que vous avez écrit ;</li>
 <li><strong>Meta Platforms (WhatsApp Ireland)</strong> : transmission des messages WhatsApp ;</li>
-<li><strong>Hetzner</strong> (Allemagne) : serveur qui exécute les traitements ;</li>
+<li><strong>Hetzner</strong> (Allemagne) : serveur qui exécute les traitements et garde les coordonnées laissées sur la carte ;</li>
 <li><strong>Scaleway</strong> (France) : stockage des documents, sauvegardes chiffrées, transcription des vocaux ;</li>
 <li><strong>Anthropic</strong> : modèle d'IA qui lit les demandes et prépare les réponses. Anthropic n'entraîne pas ses modèles sur ces données.</li>
 </ul>
 <p>Certains prestataires peuvent traiter des données hors de l'Union européenne, notamment aux États-Unis. Ces transferts reposent sur les clauses contractuelles types de la Commission européenne ou sur le cadre de protection des données UE–États-Unis.</p>
 
 <h2>Vos droits</h2>
-<p>Vous pouvez demander l'accès à vos données, leur rectification, leur effacement ou la limitation de leur traitement, et vous opposer au traitement. Écrivez à <a href="mailto:jordan.ollivier@gmail.com">jordan.ollivier@gmail.com</a> ; nous répondons sous un mois. Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la <a href="https://www.cnil.fr">CNIL</a>.</p>
+<p>Vous pouvez demander l'accès à vos données, leur rectification, leur effacement ou la limitation de leur traitement, et vous opposer au traitement. Écrivez à <a href="mailto:jordan@tefatu.fr">jordan@tefatu.fr</a> ; nous répondons sous un mois. Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la <a href="https://www.cnil.fr">CNIL</a>.</p>
 
 <h2>Sécurité</h2>
-<p>Les documents sont stockés dans l'Union européenne, séparés par entreprise cliente. Les accès techniques sont limités au nécessaire et les sauvegardes sont chiffrées.</p>
+<p>Les documents des clients sont stockés dans l'Union européenne, séparés par entreprise. Les accès techniques sont limités au nécessaire et les sauvegardes sont chiffrées.</p>
 
 <footer>Toute modification importante de cette page est signalée ici, avec sa date.</footer>
 </main>
